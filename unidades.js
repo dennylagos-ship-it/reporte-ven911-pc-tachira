@@ -70,6 +70,141 @@
   };
   logoImg.src = 'assets/logo-pc-tachira.jpg';
 
+  // High-detail SVG vector icons for Canvas
+  const UNIT_SVG_ICONS = {
+    alfa: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 64">
+      <defs>
+        <linearGradient id="ambBody" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#ffffff"/>
+          <stop offset="100%" stop-color="#e2e8f0"/>
+        </linearGradient>
+        <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#38bdf8"/>
+          <stop offset="100%" stop-color="#0f172a"/>
+        </linearGradient>
+      </defs>
+      <!-- Lightbar -->
+      <rect x="34" y="5" width="12" height="6" rx="2" fill="#ef4444"/>
+      <rect x="46" y="5" width="12" height="6" rx="2" fill="#3b82f6"/>
+      <rect x="32" y="10" width="28" height="2" fill="#94a3b8"/>
+      <!-- Main body -->
+      <path d="M8 22 C8 14 14 12 22 12 L58 12 C64 12 69 16 74 24 L85 27 C89 28 91 31 91 36 L91 45 C91 48 89 50 86 50 L10 50 C7 50 6 48 6 45 L6 24 Z" fill="url(#ambBody)" stroke="#1e293b" stroke-width="2"/>
+      <!-- Windshield -->
+      <path d="M60 16 L71 25 L60 25 Z" fill="url(#glass)"/>
+      <rect x="46" y="16" width="11" height="9" rx="2" fill="url(#glass)"/>
+      <!-- Orange/Red stripe -->
+      <path d="M7 33 L90 33 L90 38 L7 38 Z" fill="#dc2626"/>
+      <path d="M7 38 L90 38 L90 40.5 L7 40.5 Z" fill="#f97316"/>
+      <!-- Medical Cross -->
+      <rect x="23" y="18" width="5" height="13" rx="1" fill="#dc2626"/>
+      <rect x="19" y="22" width="13" height="5" rx="1" fill="#dc2626"/>
+      <!-- Headlight & Taillight -->
+      <rect x="85" y="34" width="5" height="5" rx="1.5" fill="#fde047"/>
+      <rect x="6" y="34" width="4" height="6" rx="1" fill="#ef4444"/>
+      <!-- Wheels -->
+      <circle cx="24" cy="50" r="9.5" fill="#0f172a" stroke="#ffffff" stroke-width="1.5"/>
+      <circle cx="24" cy="50" r="4.5" fill="#cbd5e1"/>
+      <circle cx="72" cy="50" r="9.5" fill="#0f172a" stroke="#ffffff" stroke-width="1.5"/>
+      <circle cx="72" cy="50" r="4.5" fill="#cbd5e1"/>
+    </svg>`,
+
+    movil: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 64">
+      <defs>
+        <linearGradient id="suvBody" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#ffffff"/>
+          <stop offset="100%" stop-color="#cbd5e1"/>
+        </linearGradient>
+        <linearGradient id="suvGlass" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#38bdf8"/>
+          <stop offset="100%" stop-color="#0f172a"/>
+        </linearGradient>
+      </defs>
+      <!-- Lightbar -->
+      <rect x="36" y="6" width="11" height="5.5" rx="2" fill="#ef4444"/>
+      <rect x="47" y="6" width="11" height="5.5" rx="2" fill="#3b82f6"/>
+      <!-- SUV Body -->
+      <path d="M10 26 L18 14 C20 12 24 11 30 11 L58 11 C63 11 67 13 72 22 L86 25 C90 26 92 29 92 34 L92 45 C92 48 90 50 87 50 L10 50 C7 50 5 48 5 45 L5 31 C5 28 7 26 10 26 Z" fill="url(#suvBody)" stroke="#1e293b" stroke-width="2"/>
+      <!-- Windows -->
+      <path d="M21 15 L38 15 L38 24 L15 24 Z" fill="url(#suvGlass)"/>
+      <path d="M41 15 L56 15 L56 24 L41 24 Z" fill="url(#suvGlass)"/>
+      <path d="M59 15 L69 24 L59 24 Z" fill="url(#suvGlass)"/>
+      <!-- Institutional PC Stripe -->
+      <rect x="6" y="33" width="85" height="5" fill="#f97316"/>
+      <rect x="6" y="38" width="85" height="2.5" fill="#1d4ed8"/>
+      <!-- Headlight & Taillight -->
+      <rect x="86" y="32" width="5" height="5" rx="1.5" fill="#fde047"/>
+      <rect x="5" y="33" width="4" height="5" rx="1" fill="#ef4444"/>
+      <!-- Wheels -->
+      <circle cx="24" cy="50" r="9.5" fill="#0f172a" stroke="#ffffff" stroke-width="1.5"/>
+      <circle cx="24" cy="50" r="4.5" fill="#cbd5e1"/>
+      <circle cx="72" cy="50" r="9.5" fill="#0f172a" stroke="#ffffff" stroke-width="1.5"/>
+      <circle cx="72" cy="50" r="4.5" fill="#cbd5e1"/>
+    </svg>`,
+
+    moto: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 64">
+      <!-- Wheels -->
+      <circle cx="22" cy="46" r="12" fill="none" stroke="#0f172a" stroke-width="5"/>
+      <circle cx="22" cy="46" r="12" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="4 3"/>
+      <circle cx="22" cy="46" r="4" fill="#cbd5e1"/>
+      <circle cx="74" cy="46" r="12" fill="none" stroke="#0f172a" stroke-width="5"/>
+      <circle cx="74" cy="46" r="12" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="4 3"/>
+      <circle cx="74" cy="46" r="4" fill="#cbd5e1"/>
+      <!-- Forks & Exhaust -->
+      <path d="M58 18 L74 46" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>
+      <path d="M22 46 L42 40" stroke="#64748b" stroke-width="4" stroke-linecap="round"/>
+      <path d="M12 42 L34 42" stroke="#cbd5e1" stroke-width="3.5" stroke-linecap="round"/>
+      <!-- Fairing & Tank -->
+      <path d="M26 30 L42 26 L56 20 L68 25 L64 36 L34 38 Z" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/>
+      <path d="M32 32 L63 29 L61 34 L34 36 Z" fill="#f97316"/>
+      <!-- Seat -->
+      <path d="M22 27 C27 25 36 26 42 29 L32 31 L20 29 Z" fill="#1e293b"/>
+      <!-- Windshield & Headlight -->
+      <path d="M56 18 L64 11 L68 19 Z" fill="#38bdf8" opacity="0.85"/>
+      <circle cx="69" cy="26" r="3.5" fill="#fde047"/>
+      <!-- Beacon -->
+      <rect x="20" y="18" width="5" height="8" rx="1.5" fill="#ef4444"/>
+    </svg>`,
+
+    rescate: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 64">
+      <defs>
+        <linearGradient id="truckBody" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#f97316"/>
+          <stop offset="100%" stop-color="#c2410c"/>
+        </linearGradient>
+      </defs>
+      <!-- Lightbar -->
+      <rect x="64" y="6" width="14" height="5.5" rx="2" fill="#ef4444"/>
+      <rect x="70" y="6" width="8" height="5.5" rx="1.5" fill="#3b82f6"/>
+      <!-- Rear Equipment Box -->
+      <rect x="6" y="13" width="52" height="35" rx="4" fill="url(#truckBody)" stroke="#1e293b" stroke-width="2"/>
+      <rect x="11" y="19" width="18" height="22" rx="2" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
+      <rect x="33" y="19" width="18" height="22" rx="2" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
+      <!-- Cab -->
+      <path d="M58 13 L77 13 C82 13 86 17 89 26 L91 44 C91 47 89 48 86 48 L58 48 Z" fill="url(#truckBody)" stroke="#1e293b" stroke-width="2"/>
+      <!-- Cab Window -->
+      <path d="M64 17 L76 17 L83 27 L64 27 Z" fill="#0f172a"/>
+      <!-- Reflective Stripe -->
+      <rect x="6" y="42" width="84" height="3.5" fill="#fde047"/>
+      <!-- Headlight -->
+      <rect x="85" y="34" width="5" height="5" rx="1.5" fill="#fde047"/>
+      <!-- Wheels -->
+      <circle cx="24" cy="50" r="9.5" fill="#0f172a" stroke="#ffffff" stroke-width="1.5"/>
+      <circle cx="24" cy="50" r="4.5" fill="#cbd5e1"/>
+      <circle cx="74" cy="50" r="9.5" fill="#0f172a" stroke="#ffffff" stroke-width="1.5"/>
+      <circle cx="74" cy="50" r="4.5" fill="#cbd5e1"/>
+    </svg>`
+  };
+
+  const loadedUnitIcons = {};
+  Object.entries(UNIT_SVG_ICONS).forEach(([key, svg]) => {
+    const img = new Image();
+    img.onload = () => {
+      loadedUnitIcons[key] = img;
+      renderCanvas();
+    };
+    img.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+  });
+
   const pad2 = (n) => String(n).padStart(2, '0');
 
   const setTodayDate = () => {
@@ -342,113 +477,10 @@
   };
 
   const drawUnitIcon = (type, x, y) => {
-    ctx.save();
-    ctx.translate(x, y);
-
-    if (type === 'alfa' || type === 'rescate') {
-      // Ambulance / Rescue van
-      ctx.fillStyle = '#ffffff';
-      roundRectPath(0, 8, 62, 30, 6);
-      ctx.fill();
-      // Windshield
-      ctx.fillStyle = '#0c2a52';
-      ctx.beginPath();
-      ctx.moveTo(43, 12);
-      ctx.lineTo(54, 12);
-      ctx.lineTo(58, 22);
-      ctx.lineTo(43, 22);
-      ctx.closePath();
-      ctx.fill();
-      // Red stripe
-      ctx.fillStyle = type === 'rescate' ? '#f97316' : '#dc2626';
-      ctx.fillRect(2, 24, 58, 5);
-      // Cross
-      ctx.fillStyle = '#0c2a52';
-      ctx.fillRect(16, 13, 4, 10);
-      ctx.fillRect(13, 16, 10, 4);
-      // Lightbar
-      ctx.fillStyle = '#dc2626';
-      ctx.fillRect(22, 3, 12, 5);
-      // Wheels
-      ctx.fillStyle = '#111827';
-      ctx.beginPath();
-      ctx.arc(14, 38, 6.5, 0, Math.PI * 2);
-      ctx.arc(48, 38, 6.5, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = '#cbd5e1';
-      ctx.beginPath();
-      ctx.arc(14, 38, 2.5, 0, Math.PI * 2);
-      ctx.arc(48, 38, 2.5, 0, Math.PI * 2);
-      ctx.fill();
-    } else if (type === 'moto') {
-      // Motorcycle
-      ctx.fillStyle = '#111827';
-      ctx.beginPath();
-      ctx.arc(14, 34, 8, 0, Math.PI * 2);
-      ctx.arc(48, 34, 8, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = '#ffffff';
-      ctx.beginPath();
-      ctx.moveTo(14, 30);
-      ctx.lineTo(28, 16);
-      ctx.lineTo(42, 16);
-      ctx.lineTo(48, 30);
-      ctx.lineTo(36, 30);
-      ctx.lineTo(24, 24);
-      ctx.closePath();
-      ctx.fill();
-      ctx.fillStyle = '#f97316';
-      ctx.fillRect(24, 19, 14, 4);
-    } else {
-      // Móvil / Patrol car
-      ctx.fillStyle = '#ffffff';
-      roundRectPath(2, 18, 58, 18, 6);
-      ctx.fill();
-      ctx.beginPath();
-      ctx.moveTo(13, 18);
-      ctx.lineTo(21, 8);
-      ctx.lineTo(42, 8);
-      ctx.lineTo(50, 18);
-      ctx.closePath();
-      ctx.fill();
-      // Windows
-      ctx.fillStyle = '#0c2a52';
-      ctx.beginPath();
-      ctx.moveTo(17, 17);
-      ctx.lineTo(22, 10);
-      ctx.lineTo(31, 10);
-      ctx.lineTo(31, 17);
-      ctx.closePath();
-      ctx.fill();
-      ctx.beginPath();
-      ctx.moveTo(34, 10);
-      ctx.lineTo(41, 10);
-      ctx.lineTo(46, 17);
-      ctx.lineTo(34, 17);
-      ctx.closePath();
-      ctx.fill();
-      // Red/Blue lightbar
-      ctx.fillStyle = '#dc2626';
-      ctx.fillRect(25, 3, 7, 5);
-      ctx.fillStyle = '#2563eb';
-      ctx.fillRect(32, 3, 7, 5);
-      // Stripe
-      ctx.fillStyle = '#dc2626';
-      ctx.fillRect(4, 24, 54, 4);
-      // Wheels
-      ctx.fillStyle = '#111827';
-      ctx.beginPath();
-      ctx.arc(15, 36, 6.5, 0, Math.PI * 2);
-      ctx.arc(47, 36, 6.5, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = '#cbd5e1';
-      ctx.beginPath();
-      ctx.arc(15, 36, 2.5, 0, Math.PI * 2);
-      ctx.arc(47, 36, 2.5, 0, Math.PI * 2);
-      ctx.fill();
+    const img = loadedUnitIcons[type] || loadedUnitIcons.alfa;
+    if (img) {
+      ctx.drawImage(img, x, y - 2, 74, 49);
     }
-
-    ctx.restore();
   };
 
   // =========================================================================
