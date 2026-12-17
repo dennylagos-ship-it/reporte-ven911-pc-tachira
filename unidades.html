@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dirección de Unidades | Generador de Imagen PC Táchira</title>
+  <link rel="icon" type="image/jpeg" href="assets/logo-pc-tachira.jpg">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .unit-editor-card {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 1rem;
+      margin-block-end: 0.875rem;
+    }
+    .unit-editor-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-block-end: 0.75rem;
+    }
+    .unit-editor-title {
+      font-weight: 700;
+      color: var(--accent-primary);
+    }
+    .canvas-wrap {
+      background-color: #0b2240;
+      border-radius: var(--radius-sm);
+      padding: 0.5rem;
+      border: 1px solid var(--border-color);
+      display: flex;
+      justify-content: center;
+    }
+    #units-canvas {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 0.35rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-logos">
+          <img src="assets/logo-911.jpg" alt="Logo VEN 9-1-1" class="brand-logo" width="50" height="50">
+          <span class="badge-arrow" aria-hidden="true">→</span>
+          <img src="assets/logo-pc-tachira.jpg" alt="Logo Protección Civil Táchira" class="brand-logo" width="50" height="50">
+        </div>
+        <div>
+          <h1>Dirección de Unidades — PC Táchira</h1>
+          <p class="subtitle">Generador de Imagen PNG editable para WhatsApp</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <a href="index.html" class="btn btn-secondary btn-sm">← Volver a Reportes 911</a>
+        <button type="button" id="btn-theme-toggle" class="btn btn-ghost" aria-pressed="false" title="Cambiar tema claro/oscuro">
+          <span aria-hidden="true">🌙</span> Tema
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-container">
+    <section class="main-layout" aria-labelledby="units-heading">
+      <!-- Columna Izquierda: Editor -->
+      <div class="form-column">
+        <div class="section-top">
+          <h2 id="units-heading">Configurar Estado de Unidades</h2>
+        </div>
+
+        <form id="units-form" novalidate>
+          <fieldset class="card">
+            <legend>Encabezado de la Imagen</legend>
+            <div class="grid-2">
+              <div class="field">
+                <label for="board-title">Título Principal</label>
+                <input type="text" id="board-title" value="DIRECCIÓN DE UNIDADES">
+              </div>
+              <div class="field">
+                <label for="board-subtitle">Subtítulo</label>
+                <input type="text" id="board-subtitle" value="ESTADO DE UNIDADES Y SERVICIOS EN CURSO">
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="field" style="margin-block-end: 0;">
+                <label for="board-date">Fecha</label>
+                <div class="input-with-btn">
+                  <input type="text" id="board-date" value="-- / --">
+                  <button type="button" id="btn-today-date" class="btn btn-secondary btn-sm">Hoy</button>
+                </div>
+              </div>
+              <div class="field" style="margin-block-end: 0;">
+                <label for="board-badge">Etiqueta Derecha</label>
+                <input type="text" id="board-badge" value="EN TIEMPO REAL">
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="card">
+            <legend>Unidades en Servicio</legend>
+            <div id="units-editor-list"></div>
+
+            <div class="form-footer-actions" style="margin-block-end: 0;">
+              <button type="button" id="btn-add-unit" class="btn btn-primary">
+                + Agregar Unidad
+              </button>
+              <button type="button" id="btn-reset-units" class="btn btn-secondary">
+                Restaurar Ejemplo
+              </button>
+            </div>
+          </fieldset>
+        </form>
+      </div>
+
+      <!-- Columna Derecha: Vista Previa PNG en Vivo -->
+      <aside class="preview-column" aria-label="Vista previa de la imagen generada">
+        <div class="sticky-panel">
+          <div class="card preview-card">
+            <div class="preview-header">
+              <h2>Vista Previa de Imagen</h2>
+              <span id="canvas-dims" class="char-badge">1080 px</span>
+            </div>
+
+            <div class="canvas-wrap">
+              <canvas id="units-canvas" width="1080" height="1400"></canvas>
+            </div>
+
+            <div class="preview-actions">
+              <button type="button" id="btn-download-png" class="btn btn-whatsapp btn-block">
+                ⬇️ Descargar Imagen PNG
+              </button>
+              <button type="button" id="btn-share-img" class="btn btn-primary btn-block">
+                📲 Compartir (Móvil)
+              </button>
+            </div>
+
+            <div id="units-status" class="status-banner" role="status" aria-live="polite"></div>
+          </div>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <script src="unidades.js" defer></script>
+</body>
+</html>
