@@ -209,7 +209,7 @@
 
   const setTodayDate = () => {
     const now = new Date();
-    boardDateInput.value = `${pad2(now.getDate())} / ${pad2(now.getMonth() + 1)}`;
+    boardDateInput.value = `${pad2(now.getDate())}/${pad2(now.getMonth() + 1)} · ${pad2(now.getHours())}:${pad2(now.getMinutes())}`;
   };
 
   const showStatus = (msg, isError = false) => {
@@ -659,7 +659,7 @@
     const badgeY = barY + barH;
     const badgeH = 44;
     ctx.fillStyle = '#0c2a52';
-    ctx.fillRect(cardMarginX + 490, badgeY, 220, badgeH);
+    ctx.fillRect(cardMarginX + 420, badgeY, 290, badgeH);
     ctx.fillStyle = '#f97316';
     ctx.beginPath();
     ctx.moveTo(cardMarginX + 710, badgeY);
@@ -669,11 +669,11 @@
     ctx.closePath();
     ctx.fill();
 
-    // Date text
+    // Date & Time text
     ctx.fillStyle = '#ffffff';
-    ctx.font = '700 24px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
+    ctx.font = '700 23px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText(`📅 ${boardDateInput.value || '-- / --'}`, cardMarginX + 595, badgeY + badgeH / 2 + 1);
+    ctx.fillText(`📅 ${boardDateInput.value || '--/-- · --:--'}`, cardMarginX + 560, badgeY + badgeH / 2 + 1, 260);
 
     // Right badge text
     const badgeText = (boardBadgeInput.value || 'EN TIEMPO REAL').toUpperCase();
