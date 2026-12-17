@@ -709,3 +709,17 @@ button:focus-visible {
 a.btn {
   text-decoration: none;
 }
+
+.app-footer {
+  max-width: 1320px;
+  margin-inline: auto;
+  padding: 1rem 1.25rem 1.75rem;
+  text-align: center;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border-color);
+}
+
+.app-footer p {
+  margin: 0;
+}
