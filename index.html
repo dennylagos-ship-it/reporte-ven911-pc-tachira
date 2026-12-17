@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Módulo VEN 9-1-1 Táchira → PC Táchira | Reportes WhatsApp</title>
+  <link rel="icon" type="image/jpeg" href="assets/logo-911.jpg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-logos">
+          <img src="assets/logo-911.jpg" alt="Logo VEN 9-1-1" class="brand-logo" width="50" height="50">
+          <span class="badge-arrow" aria-hidden="true">→</span>
+          <img src="assets/logo-pc-tachira.jpg" alt="Logo Protección Civil Táchira" class="brand-logo" width="50" height="50">
+        </div>
+        <div>
+          <h1>Módulo VEN 9-1-1 Táchira</h1>
+          <p class="subtitle">Sistema Nacional de Gestión del Riesgo · Reportes y Minuta WhatsApp</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="shift-counters" aria-label="Resumen de la guardia actual">
+          <span class="counter-pill">PCT: <strong id="count-pct">00</strong></span>
+          <span class="counter-pill">Bomberos SC: <strong id="count-bomberos">00</strong></span>
+        </div>
+        <a href="#cierre-guardia" class="btn btn-ghost btn-sm">Ir a Cierre de Guardia ↓</a>
+        <button type="button" id="btn-theme-toggle" class="btn btn-ghost" aria-pressed="false" title="Cambiar tema claro/oscuro">
+          <span aria-hidden="true">🌙</span> Tema
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-container">
+    <!-- SECCIÓN 1 (PRIORIDAD): PROCEDIMIENTO INDIVIDUAL -->
+    <section class="main-layout" aria-labelledby="proc-heading">
+      <div class="form-column">
+        <div class="section-top">
+          <h2 id="proc-heading">1. Nuevo Procedimiento (Envío Inmediato)</h2>
+        </div>
+
+        <form id="proc-form" aria-labelledby="proc-heading" novalidate>
+          <fieldset class="card">
+            <legend>Clasificación para Estadística de Guardia</legend>
+
+            <fieldset class="sub-fieldset">
+              <legend>Organismo que atiende</legend>
+              <div class="radio-group">
+                <label class="radio-pill">
+                  <input type="radio" name="agency" value="PCT" checked>
+                  <span>Protección Civil (PCT / PC Municipales)</span>
+                </label>
+                <label class="radio-pill">
+                  <input type="radio" name="agency" value="BOMBEROS">
+                  <span>Bomberos SC</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="grid-2">
+              <div class="field">
+                <label for="proc-category">Tipo de Procedimiento (Estadística) <span class="req" aria-hidden="true">*</span></label>
+                <span id="cat-hint" class="hint">Se agrupa automáticamente en el cierre de guardia</span>
+                <select id="proc-category" name="proc_category" required aria-describedby="cat-hint" data-error="cat-error">
+                  <option value="">Seleccione categoría…</option>
+                  <option value="Hecho Vial Moto con Moto">Hecho Vial Moto con Moto</option>
+                  <option value="Hecho Vial Moto con Vehículo">Hecho Vial Moto con Vehículo</option>
+                  <option value="Hecho Vial Vehículo con Vehículo">Hecho Vial Vehículo con Vehículo</option>
+                  <option value="Hecho Vial Vehículo contra Objeto Fijo">Hecho Vial Vehículo contra Objeto Fijo</option>
+                  <option value="Accidente de Tránsito Moto - Bicicleta">Accidente de Tránsito Moto - Bicicleta</option>
+                  <option value="Arrollamiento de Ciclista por Moto">Arrollamiento de Ciclista por Moto</option>
+                  <option value="Arrollamiento">Arrollamiento</option>
+                  <option value="Emergencia Médica">Emergencia Médica</option>
+                  <option value="Lesionado por Traumatismo">Lesionado por Traumatismo</option>
+                  <option value="Accidente Ofídico (Mordedura de Micrurus / Coral)">Accidente Ofídico (Mordedura de Micrurus / Coral)</option>
+                  <option value="Intento de Suicidio">Intento de Suicidio</option>
+                  <option value="Herida por Arma Blanca">Herida por Arma Blanca</option>
+                  <option value="Deslizamiento / Derrumbe">Deslizamiento / Derrumbe</option>
+                  <option value="Incendio Estructural / Vegetación">Incendio Estructural / Vegetación</option>
+                  <option value="Otro">Otro (especificar)</option>
+                </select>
+                <div id="cat-error" class="error-msg">
+                  <span role="img" aria-label="Error">❌</span> Seleccione el tipo de procedimiento.
+                </div>
+              </div>
+
+              <div class="field" id="custom-category-wrap" hidden>
+                <label for="custom-category">Especifique Tipo de Procedimiento <span class="req" aria-hidden="true">*</span></label>
+                <input
+                  type="text"
+                  id="custom-category"
+                  name="custom_category"
+                  placeholder="Ej: Rescate en altura"
+                  data-error="custom-cat-error"
+                >
+                <div id="custom-cat-error" class="error-msg">
+                  <span role="img" aria-label="Error">❌</span> Escriba el nombre del tipo de procedimiento.
+                </div>
+              </div>
+
+              <div class="field" id="minuta-num-wrap">
+                <label for="minuta-number">N° en Minuta</label>
+                <span id="minuta-num-hint" class="hint">Correlativo del día</span>
+                <input
+                  type="text"
+                  id="minuta-number"
+                  name="minuta_number"
+                  inputmode="numeric"
+                  pattern="[0-9]+"
+                  value="1"
+                  aria-describedby="minuta-num-hint"
+                  data-error="minuta-num-error"
+                >
+                <div id="minuta-num-error" class="error-msg">
+                  <span role="img" aria-label="Error">❌</span> Ingrese un número válido.
+                </div>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="card">
+            <legend>Datos del Procedimiento Individual</legend>
+
+            <div class="grid-2">
+              <div class="field">
+                <label for="pass-time">HORA DE PASE DE INFORMACIÓN A LA CENTRAL <span class="req" aria-hidden="true">*</span></label>
+                <span id="time-hint" class="hint">Formato 24h (ej. 17:17)</span>
+                <div class="input-with-btn">
+                  <input
+                    type="time"
+                    id="pass-time"
+                    name="pass_time"
+                    required
+                    aria-describedby="time-hint"
+                    data-error="time-error"
+                  >
+                  <button type="button" id="btn-now" class="btn btn-secondary btn-sm">Ahora</button>
+                </div>
+                <div id="time-error" class="error-msg">
+                  <span role="img" aria-label="Error">❌</span> Indique la hora de pase de información.
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="pc-municipal">Sede / PC Municipal (Asistente rápido)</label>
+                <span id="pc-muni-hint" class="hint">Opcional: seleccione para autocompletar la unidad</span>
+                <select id="pc-municipal" name="pc_municipal" aria-describedby="pc-muni-hint">
+                  <option value="">PC Táchira (Central) / Manual</option>
+                  <option value="PC San Cristóbal">PC San Cristóbal</option>
+                  <option value="PC Cárdenas">PC Cárdenas (Táriba)</option>
+                  <option value="PC Guásimos">PC Guásimos (Palmira)</option>
+                  <option value="PC Andrés Bello">PC Andrés Bello (Cordero)</option>
+                  <option value="PC Torbes">PC Torbes (San Josecito)</option>
+                  <option value="PC Panamericano">PC Panamericano (Coloncito)</option>
+                  <option value="PC Junín">PC Junín (Rubio)</option>
+                  <option value="PC Bolívar">PC Bolívar (San Antonio)</option>
+                  <option value="PC Pedro María Ureña">PC Pedro María Ureña</option>
+                  <option value="PC Córdoba">PC Córdoba (Santa Ana)</option>
+                  <option value="PC Independencia">PC Independencia (Capacho Nuevo)</option>
+                  <option value="PC Libertad">PC Libertad (Capacho Viejo)</option>
+                  <option value="PC Ayacucho">PC Ayacucho (Colón)</option>
+                  <option value="PC García de Hevia">PC García de Hevia (La Fría)</option>
+                  <option value="PC Jáuregui">PC Jáuregui (La Grita)</option>
+                  <option value="PC Michelena">PC Michelena</option>
+                  <option value="PC Lobatera">PC Lobatera</option>
+                  <option value="PC Fernández Feo">PC Fernández Feo (El Piñal)</option>
+                  <option value="PC Libertador">PC Libertador (Abejales)</option>
+                  <option value="PC Uribante">PC Uribante (Pregonero)</option>
+                  <option value="PC Samuel Darío Maldonado">PC Samuel Darío Maldonado (La Tendida)</option>
+                  <option value="PC Seboruco">PC Seboruco</option>
+                  <option value="PC Sucre">PC Sucre (Queniquea)</option>
+                  <option value="PC Francisco de Miranda">PC Francisco de Miranda</option>
+                  <option value="PC José María Vargas">PC José María Vargas (El Cobre)</option>
+                  <option value="PC Simón Rodríguez">PC Simón Rodríguez</option>
+                  <option value="PC Antonio Rómulo Costa">PC Antonio Rómulo Costa</option>
+                  <option value="PC Rafael Urdaneta">PC Rafael Urdaneta (Delicias)</option>
+                  <option value="PC San Judas Tadeo">PC San Judas Tadeo (Umuquena)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="unit-dispatched">UNIDAD QUE SE DESPLAZA AL SITIO <span class="req" aria-hidden="true">*</span></label>
+              <span id="unit-hint" class="hint">Ej: Alfa 36, Alfa 1 PC Panamericano, Alfa 4 Torbes, En coordinación.</span>
+              <input
+                type="text"
+                id="unit-dispatched"
+                name="unit_dispatched"
+                required
+                value="En coordinación."
+                enterkeyhint="next"
+                aria-describedby="unit-hint"
+                data-error="unit-error"
+              >
+              <div id="unit-error" class="error-msg">
+                <span role="img" aria-label="Error">❌</span> Indique la unidad o "En coordinación.".
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="event-detail">TIPO DE EVENTO (Descripción) <span class="req" aria-hidden="true">*</span></label>
+              <span id="event-hint" class="hint">Ej: Hecho vial moto con moto, dos lesionados.</span>
+              <textarea
+                id="event-detail"
+                name="event_detail"
+                rows="3"
+                required
+                aria-describedby="event-hint"
+                data-error="event-error"
+              ></textarea>
+              <div id="event-error" class="error-msg">
+                <span role="img" aria-label="Error">❌</span> Describa el evento reportado.
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="address">DIRECCIÓN (Opcional si no aplica)</label>
+              <span id="address-hint" class="hint">Ej: Zorca, vía principal, frente al Club Los Amigos.</span>
+              <textarea
+                id="address"
+                name="address"
+                rows="2"
+                autocomplete="street-address"
+                aria-describedby="address-hint"
+              ></textarea>
+            </div>
+
+            <div class="grid-2">
+              <div class="field">
+                <label for="caller-info">SOLICITANTE Y TLFN <span class="req" aria-hidden="true">*</span></label>
+                <span id="caller-hint" class="hint">Ej: Javier Chacón / 0422-3522300</span>
+                <input
+                  type="text"
+                  id="caller-info"
+                  name="caller_info"
+                  required
+                  enterkeyhint="next"
+                  aria-describedby="caller-hint"
+                  data-error="caller-error"
+                >
+                <div id="caller-error" class="error-msg">
+                  <span role="img" aria-label="Error">❌</span> Ingrese el solicitante y teléfono.
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="pct-receiver">QUIEN RECIBE LA INFORMACIÓN EN PCT / PC MUNICIPAL <span class="req" aria-hidden="true">*</span></label>
+                <span id="receiver-hint" class="hint">Ej: Margarita Silva / Yusbey Contreras</span>
+                <input
+                  type="text"
+                  id="pct-receiver"
+                  name="pct_receiver"
+                  required
+                  enterkeyhint="done"
+                  aria-describedby="receiver-hint"
+                  data-error="receiver-error"
+                >
+                <div id="receiver-error" class="error-msg">
+                  <span role="img" aria-label="Error">❌</span> Indique quién recibe la información en PCT.
+                </div>
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="card">
+            <div class="field" style="margin-block-end: 0;">
+              <label for="whatsapp-phone">N° WhatsApp Destino (Opcional)</label>
+              <span id="phone-hint" class="hint">Ej: 584141234567. Vacío para elegir el grupo o contacto en WhatsApp.</span>
+              <input
+                type="tel"
+                id="whatsapp-phone"
+                name="whatsapp_phone"
+                autocomplete="tel"
+                inputmode="tel"
+                pattern="[0-9+\-\s()]{7,20}"
+                autocorrect="off"
+                spellcheck="false"
+                aria-describedby="phone-hint"
+                data-error="phone-error"
+              >
+              <div id="phone-error" class="error-msg">
+                <span role="img" aria-label="Error">❌</span> Ingrese un número válido o déjelo vacío.
+              </div>
+            </div>
+          </div>
+
+          <div class="form-footer-actions">
+            <button type="button" id="btn-clear-proc" class="btn btn-secondary">
+              Limpiar Campos
+            </button>
+            <div class="footer-right-btns">
+              <button type="button" id="btn-save-only" class="btn btn-primary">
+                + Guardar en Minuta del Día
+              </button>
+              <button type="submit" id="btn-save-send-wa" class="btn btn-whatsapp">
+                Guardar y Enviar WhatsApp
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <!-- Vista Previa del Procedimiento Individual -->
+      <aside class="preview-column" aria-label="Vista previa del procedimiento individual">
+        <div class="sticky-panel">
+          <div class="card preview-card">
+            <div class="preview-header">
+              <h2>Vista Previa: Procedimiento</h2>
+              <span id="proc-char-count" class="char-badge">0 caracteres</span>
+            </div>
+
+            <div class="wa-chat-bg">
+              <div class="wa-bubble">
+                <pre id="proc-preview-text" class="wa-message-text"></pre>
+                <span class="wa-time" id="proc-preview-time">00:00</span>
+              </div>
+            </div>
+
+            <div class="preview-actions">
+              <button type="button" id="btn-copy-proc" class="btn btn-primary btn-block">
+                📋 Copiar Procedimiento
+              </button>
+              <button type="button" id="btn-open-wa-proc" class="btn btn-whatsapp btn-block">
+                📲 Enviar por WhatsApp
+              </button>
+            </div>
+
+            <div id="status-banner" class="status-banner" role="status" aria-live="polite"></div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- SECCIÓN 2 (AL FINAL DE LA PÁGINA): REPORTE FINAL DE GUARDIA -->
+    <section id="cierre-guardia" class="final-section" aria-labelledby="cierre-heading">
+      <div class="section-divider">
+        <h2 id="cierre-heading">2. Reporte Final de Guardia (Generado con los Procedimientos del Día)</h2>
+        <div class="footer-right-btns">
+          <button type="button" id="btn-export-excel" class="btn btn-secondary btn-sm">
+            📊 Exportar a Excel
+          </button>
+          <button type="button" id="btn-new-shift" class="btn btn-danger-outline btn-sm">
+            Iniciar Nuevo Turno (Limpiar Día)
+          </button>
+        </div>
+      </div>
+
+      <div class="main-layout">
+        <div class="form-column">
+          <form id="shift-form" aria-labelledby="cierre-heading" novalidate>
+            <fieldset class="card">
+              <legend>Configuración del Cierre de Guardia</legend>
+
+              <div class="grid-2">
+                <div class="field">
+                  <label for="dispatcher-name">DESPACHADOR DE GUARDIA <span class="req" aria-hidden="true">*</span></label>
+                  <input
+                    type="text"
+                    id="dispatcher-name"
+                    name="dispatcher_name"
+                    required
+                    value="Lcdo. Denny Lagos"
+                    data-error="dispatcher-error"
+                  >
+                  <div id="dispatcher-error" class="error-msg">
+                    <span role="img" aria-label="Error">❌</span> Ingrese el nombre del despachador de guardia.
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="shift-hours">HORAS DE GUARDIA</label>
+                  <span id="hours-hint" class="hint">Ej: 17 HORAS, 24 HORAS, 12 HORAS</span>
+                  <input
+                    type="text"
+                    id="shift-hours"
+                    name="shift_hours"
+                    value="17 HORAS"
+                    aria-describedby="hours-hint"
+                  >
+                </div>
+              </div>
+
+              <fieldset class="sub-fieldset" style="margin-block-end: 0;">
+                <legend>Contenido del Reporte Final</legend>
+                <div class="radio-group">
+                  <label class="radio-pill">
+                    <input type="radio" name="summary_scope" value="full" checked>
+                    <span>Completo (Totales + Tipos + Minuta del Día)</span>
+                  </label>
+                  <label class="radio-pill">
+                    <input type="radio" name="summary_scope" value="summary_only">
+                    <span>Solo Resumen (Totales y Tipos de Procedimientos)</span>
+                  </label>
+                </div>
+              </fieldset>
+            </fieldset>
+          </form>
+
+          <div class="card">
+            <div class="preview-header">
+              <h3>Procedimientos Registrados Hoy</h3>
+            </div>
+            <ul id="minuta-items-list" class="history-list">
+              <li class="history-empty">No hay procedimientos registrados en este turno todavía.</li>
+            </ul>
+          </div>
+        </div>
+
+        <aside class="preview-column" aria-label="Vista previa del reporte final de guardia">
+          <div class="card preview-card">
+            <div class="preview-header">
+              <h3>Vista Previa: Final de Guardia</h3>
+              <span id="shift-char-count" class="char-badge">0 caracteres</span>
+            </div>
+
+            <div class="wa-chat-bg">
+              <div class="wa-bubble">
+                <pre id="shift-preview-text" class="wa-message-text"></pre>
+                <span class="wa-time" id="shift-preview-time">00:00</span>
+              </div>
+            </div>
+
+            <div class="preview-actions">
+              <button type="button" id="btn-copy-shift" class="btn btn-primary btn-block">
+                📋 Copiar Cierre
+              </button>
+              <button type="button" id="btn-open-wa-shift" class="btn btn-whatsapp btn-block">
+                📲 Enviar Cierre por WhatsApp
+              </button>
+            </div>
+
+            <div id="shift-status-banner" class="status-banner" role="status" aria-live="polite"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
